@@ -1,0 +1,14 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:mysql://host.docker.internal:3306/bing_wallpaper?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+      DB_USERNAME: ${WALLPAPER_DB_USER:-wallpaper_app}
+      DB_PASSWORD: ${WALLPAPER_DB_PASSWORD}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["8090:8080"]
+  frontend:
+    image: nginx:alpine
+    volumes: ["./frontend:/usr/share/nginx/html:ro", "./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    ports: ["8081:80"]
+    depends_on: [backend]
